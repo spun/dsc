@@ -149,7 +149,8 @@ async function getAllM3u8FromSupportedFormats(baseUrl: string): Promise<{ format
 async function transformRelativeM3u8ToFullPath(url: string): Promise<string> {
 
   // Remove last piece from the url to get the base url that will be added to the .ts entries
-  const baseUrl = url.replace(/\/[^/]*$/, '/');
+  // This "get current folder" from "URL" should do the same without any regex.
+  const baseUrl = new URL('.', url).href;
 
   // Fetch the m3u8 content
   const response = await fetch(url)
@@ -160,13 +161,27 @@ async function transformRelativeM3u8ToFullPath(url: string): Promise<string> {
 
   // For each line, replace relative .ts entries with full path URLs
   const m3u8Pieces = m3u8Content
-    .split('\n')
+    .split(/\r?\n/)
     .map(line => {
-      // Match lines that look like a segment file, e.g., "23.ts"
-      if (/^\d+\.ts$/.test(line.trim())) {
-        return baseUrl.replace(/\/$/, '') + '/' + line.trim();
+      const trimmed = line.trim()
+
+      // do nothing if blank line
+      if (!trimmed) return line
+
+      // Instead of looking for .ts or .mp4 segment lines using regex, we are just 
+      // finding lines that don't start with "#". This should make it work even if 
+      // they change it to something like "23.ts?param=value".
+      if (!trimmed.startsWith('#')) {
+        // Create absolute URL. No try-catch here, fail if something goes wrong.
+        // NOTE: baseUrl won't be used if the line is already an absolute URL for some reason.
+        return new URL(trimmed, baseUrl).href
+      } else {
+        // Most "#" lines have no URLs, but some of them do.
+        // Find every URI="..." in the line and replace just the URL part.
+        return line.replace(/URI="([^"]*)"/g, (_, uri) => {
+          return `URI="${new URL(uri, baseUrl).href}"`;
+        });
       }
-      return line;
     })
 
   // Make sure our m3u8 file ends with #EXT-X-ENDLIST
