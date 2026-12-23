@@ -4,8 +4,17 @@
   "description": "Bookmarklet for downloading media from supported pages",
   "type": "module",
   "scripts": {
+    "build": "node build.mts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "0.28.2",
+    "typescript": "^7.1.2"
+  },
+  "allowScripts": {
+    "esbuild": true
+  }
 }
