@@ -253,7 +253,7 @@ async function main(): Promise<void> {
   if (channelName) {
     const clientId = getClientId();
     const liveManifestUrl = await getManifestLiveUrl(channelName, clientId);
-    downloadM3u8Url(liveManifestUrl, `${channelName}.m3u8`)
+    await downloadM3u8Url(liveManifestUrl, `${channelName}.m3u8`)
   } else {
     // Display our loading Popup instead of waiting for the results
     const popup = new Popup("#9147ff", "#ffffff")
