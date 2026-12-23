@@ -1,49 +1,11 @@
 {
   "name": "dsc",
-  "version": "2.0.0-alpha1",
+  "version": "3.0.0",
   "description": "Bookmarklet for downloading media from supported pages",
+  "type": "module",
   "scripts": {
-    "dev": "rollup --config rollup.config.dev.mjs --watch",
-    "build": "rollup --config rollup.config.prod.mjs",
-    "test": "npm run test:unit",
-    "test:ci": "CI=true npm run test:unit && CI=true npm run test:integration",
-    "test:unit": "jest __tests__/unitTests -c jest-unit.config.js --verbose",
-    "test:integration": "server-test _runHttp-server http://localhost:8080 _runJestIntegration",
-    "_runHttp-server": "node ./utils/tests_server.js",
-    "_runJestIntegration": "jest __tests__/integrationTests -c jest-integration.config.js --verbose"
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@rollup/plugin-eslint": "^9.2.0",
-    "@rollup/plugin-terser": "^1.1.0",
-    "@rollup/plugin-typescript": "^12.3.1",
-    "@types/expect-puppeteer": "^5.0.6",
-    "@types/jest": "^30.0.0",
-    "@types/jest-environment-puppeteer": "^8.0.2",
-    "@types/node": "^26.6.11",
-    "eslint": "^10.16.0",
-    "globals": "^17.15.0",
-    "jest": "^30.5.2",
-    "jest-environment-jsdom": "^30.5.2",
-    "jest-puppeteer": "^11.0.0",
-    "postcss": "^8.5.34",
-    "puppeteer": "^26.0.0",
-    "rollup": "^4.70.0",
-    "rollup-plugin-copy": "^3.5.0",
-    "rollup-plugin-delete": "^3.0.2",
-    "rollup-plugin-postcss": "^4.0.2",
-    "rollup-plugin-serve": "^3.0.0",
-    "start-server-and-test": "^3.0.13",
-    "ts-jest": "^29.4.14",
-    "tslib": "^2.9.1",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
-  },
-  "overrides": {
-    "@rollup/plugin-eslint": {
-      "eslint": "latest"
-    }
-  }
+  "license": "ISC"
 }
