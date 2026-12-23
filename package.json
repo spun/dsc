@@ -8,11 +8,13 @@
     "build": "tsc --noEmit && node build.mts",
     "lint": "oxlint --type-aware --deny-warnings src-bookmarklet",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && playwright test"
   },
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "esbuild": "0.28.2",
     "happy-dom": "^21.0.4",
