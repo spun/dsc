@@ -3,10 +3,10 @@ import { getYtItagInfo } from './formats';
 // Subtitle time formats util
 import { millisecondsToSrtTime } from './utils/subtitleTimeUtils';
 // UI popup
-import { Popup, PopupItem } from '../popup/popup';
-import { YtPlayer, RawPlayerResponse } from './model/YtPlayer';
-import { YtCfg } from './model/YtCfg';
-import TimedText from './model/TimedText';
+import { Popup, type PopupItem } from '../popup/popup';
+import type { YtPlayer, RawPlayerResponse } from './model/YtPlayer';
+import type { YtCfg } from './model/YtCfg';
+import type TimedText from './model/TimedText';
 
 declare const ytplayer: YtPlayer;
 declare const ytcfg: YtCfg;
@@ -105,7 +105,7 @@ async function getFormats() {
   // If we can't get the video id, we probably are in a page that doesn't contain any
   // video. So we skip all the methods and fail the promise.
   // TODO: Improve error messages
-  if (urlVideoId !== '') {
+  if (urlVideoId !== undefined && urlVideoId !== '') {
     // While browsing the webpage as a SPA, the values from "ytplayer" get "stuck"
     // with old values (from the first page visited) and only a page refresh can fix this
     // situation. We don't know if there is a way to get the new "ytplayer" values

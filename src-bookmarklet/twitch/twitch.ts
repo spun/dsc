@@ -1,6 +1,6 @@
 import { getLiveAccessToken, getBaseDvrUrl } from './utils/accessUtils';
 // UI popup
-import { Popup, PopupItem } from '../popup/popup';
+import { Popup, type PopupItem } from '../popup/popup';
 
 interface CommonOptions {
   headers: Record<string, string>;
@@ -42,8 +42,12 @@ const supportedFormats: {
 /**
  * Get assigned client id
  */
-function getClientId() {
-  return commonOptions.headers['Client-ID'];
+function getClientId(): string {
+  const clientId = commonOptions.headers['Client-ID'];
+  if (clientId === undefined) {
+    throw new Error("Required 'Client-ID' header is missing");
+  }
+  return clientId
 }
 
 /**

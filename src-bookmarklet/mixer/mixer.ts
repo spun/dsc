@@ -4,7 +4,11 @@ function getManifestUrl() {
     // .filter(resource => resource.initiatorType === 'xmlhttprequest') // changes between browsers
     .filter((request) => request.name.includes('manifest.m3u8'));
 
-  return results[results.length - 1].name;
+  const manifestUrl = results[results.length - 1]?.name;
+  if (manifestUrl === undefined) {
+    throw new Error("Unable to get manifestUrl, name was undefined");
+  }
+  return manifestUrl
 }
 
 // Create and trigger file dowload (https://stackoverflow.com/a/33542499)

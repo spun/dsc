@@ -3,8 +3,9 @@
   "version": "3.0.0",
   "description": "Bookmarklet for downloading media from supported pages",
   "type": "module",
+  "//NOTE": "esbuild strips types but doesn't check them. We run tsc to warn us about type errors.",
   "scripts": {
-    "build": "node build.mts",
+    "build": "tsc --noEmit && node build.mts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
