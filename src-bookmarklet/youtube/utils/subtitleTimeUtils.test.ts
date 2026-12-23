@@ -1,4 +1,5 @@
-import { millisecondsToSrtTime } from '../../src-bookmarklet/youtube/utils/subtitleTimeUtils';
+import { describe, expect, test } from "vitest";
+import { millisecondsToSrtTime } from './subtitleTimeUtils';
 
 describe('millisecondsToSrtTime', () => {
   test('zero milliseconds has the correct output', () => {

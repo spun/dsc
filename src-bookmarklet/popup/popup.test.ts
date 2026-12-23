@@ -1,4 +1,5 @@
-import { Popup } from '../../src-bookmarklet/popup/popup';
+import { describe, expect, test, beforeEach, vi } from "vitest";
+import { Popup } from './popup';
 
 describe('Popup', () => {
     let popup: Popup;
@@ -83,7 +84,7 @@ describe('Popup', () => {
                 {
                     headlineText: 'Item 1',
                     supportingText: 'Details about item 1',
-                    onClick: jest.fn(),
+                    onClick: vi.fn(),
                 },
             ],
         });
@@ -133,7 +134,7 @@ describe('Popup', () => {
                 {
                     headlineText: 'Item 1',
                     supportingText: 'Details about item 1',
-                    onClick: jest.fn(),
+                    onClick: vi.fn(),
                 },
             ],
         });
@@ -157,14 +158,14 @@ describe('Popup', () => {
                 {
                     headlineText: 'Item 1',
                     supportingText: 'Details about item 1',
-                    onClick: jest.fn(),
+                    onClick: vi.fn(),
                 },
             ],
         });
         // Check if list elements are being displayed
         const listItems = document.querySelectorAll('.list-item');
         expect(listItems.length).toBe(1);
-        expect(listItems[0].textContent).toContain('Item 1');
+        expect(listItems[0]?.textContent).toContain('Item 1');
     });
 
     test('should clear loading state before displaying the results list', () => {
@@ -180,7 +181,7 @@ describe('Popup', () => {
                 {
                     headlineText: 'Item 1',
                     supportingText: 'Details about item 1',
-                    onClick: jest.fn(),
+                    onClick: vi.fn(),
                 },
             ],
         });
@@ -204,7 +205,7 @@ describe('Popup', () => {
                 {
                     headlineText: 'Item 1',
                     supportingText: 'Details about item 1',
-                    onClick: jest.fn(),
+                    onClick: vi.fn(),
                 },
             ],
         });
@@ -217,7 +218,7 @@ describe('Popup', () => {
 
     test('should call onClick when list item is clicked', () => {
         popup.show();
-        const handleClick = jest.fn();
+        const handleClick = vi.fn();
         // Populate popup
         popup.setState({
             type: 'Success',

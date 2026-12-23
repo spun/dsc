@@ -25,6 +25,8 @@
   },
   "include": [
     "src-bookmarklet/**/*.ts",
+    "*.config.ts",
+    "*.config.mts",
     "build.mts"
   ]
 }
