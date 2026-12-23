@@ -24,43 +24,56 @@ Contains the html and assets of the webpage. The contents of this folder will be
 
 ### Install dependencies
 
-> npm install
+```bash
+npm install
+```
 
 ### Build
 
 Generate the final bookmarklet scripts and merge them with the content from `src-web`
-> npm run build
+
+```bash
+npm run build
+```
 
 ### Run dev server
 
 Generate and serve the bookmarklet code.
-> npm run dev
+
+```bash
+npm run dev
+```
+
+### Lint
+
+To run the linter it like this:
+
+```bash
+npm run lint
+```
 
 ### Test
 
-Run all available tests.
+**Run all available tests**
 
-**NOTE**: Integration tests are disabled and won't run with `npm test` anymore. Puppeteer keeps breaking in different ways almost every time we update it. Maybe a bookmarklet isn't a great fit for Puppeteer testing.
+```bash
+npm run test:all
+```
 
-> npm test
+**Run just local tests**
 
-Tests are divided into two folders.
+```bash
+npm run test
+```
 
-#### 1) `__tests__/unitTests`
+**Run just e2e tests**
 
-We can run just the tests from this folder with:
+```bash
+npm run test:e2e
+```
 
-> npm run test:unit
+These e2e tests will run the bookmarklet final code. The tests make use of [Playwright](https://playwright.dev/) to open a page in a browser and insert the bookmark script.
 
-#### 2) `__tests__/integrationTests`
+In order to serve the correct files, a `build` will be done before running the tests.
 
-These tests will run the bookmarklet final code. The tests make use of [puppeteer](https://pptr.dev/) to open a page in a browser and insert the bookmark script.
-
-To make the bookmarklet final script available to puppeteer, a temporary server (`utils/tests_server.js`) will be started. The server will shut down after the tests are done.
-In order to serve the correct files, a `build` needs to be done before running the integration tests (our ci GitHub workflows always run `build` before `test`).
-
-Currently, these tests make real connections to the supported pages. Because of that, test results could be flaky (page down, timeout, etc.), but it will give us the best representation of an user running the bookmarklet.
-
-We can run just the tests from this folder with:
-
-> npm run test:integration
+NOTE: These tests make real connections to the supported pages. Because of that, test results could be flaky (page down, timeout, etc.), but it will give us the best representation of an user running the bookmarklet.

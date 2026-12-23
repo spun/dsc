@@ -6,11 +6,15 @@ function loadFullScript() {
   const mainScript = Array.from(docScripts).filter((script) => script.src.endsWith('main.js'));
   if (mainScript.length === 1) {
     // Create the url of the "main-full" alternative we are going to load
-    const fullMainSrc = mainScript[0].src.replace('main.js', 'main-bundle.js');
-    // Create script tag and load the "main-full" bookmarklet
-    const script = document.body.appendChild(document.createElement('script'));
-    script.type = 'module';
-    script.src = fullMainSrc;
+    const fullMainSrc = mainScript[0]?.src.replace('main.js', 'main-bundle.js');
+    if (fullMainSrc !== undefined) {
+      // Create script tag and load the "main-full" bookmarklet
+      const script = document.body.appendChild(document.createElement('script'));
+      script.type = 'module';
+      script.src = fullMainSrc;
+    } else {
+      console.error("Unable to switch to main-bundle.js, fullMainSrc was undefined")
+    }
   } else {
     console.error('Unable to load main-bundle. Unknown script url.');
   }

@@ -1,20 +1,33 @@
 {
   "compilerOptions": {
-    "strict": true,
-    "target": "es6",
-    "module": "ESNext",
-    "forceConsistentCasingInFileNames": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "es2020",
     "lib": [
-      "dom",
-      "es2017.string", // padStart
-      "es2022.error" // Error with cause
+      "es2020",
+      "es2022.error", // Errors with cause
+      "dom"
     ],
     "types": [
-      "jest"
-    ]
+      "node"
+    ],
+    "noEmit": true,
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    // Recommended Options
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
   },
-  "exclude": [
-    "node_modules",
-    "public"
+  "include": [
+    "src-bookmarklet/**/*.ts",
+    "e2e/**/*.ts",
+    "*.config.ts",
+    "*.config.mts",
+    "build.mts"
   ]
 }

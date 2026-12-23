@@ -176,4 +176,4 @@ class Popup {
   }
 }
 
-export { Popup, PopupItem };
+export { Popup, type PopupItem };

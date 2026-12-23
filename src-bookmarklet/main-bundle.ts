@@ -9,11 +9,11 @@ import mixer from './mixer/mixer';
   // Check current domain
   switch (document.domain) {
     case 'www.youtube.com':
-      youtube();
+      void youtube();
       break;
     case 'www.twitch.tv':
     case 'twitch.tv':
-      twitch();
+      void twitch();
       break;
     case 'mixer.com':
       mixer();
