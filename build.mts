@@ -13,12 +13,30 @@ await copyWeb();
 // create the folder for the bookmarklet
 await mkdir('public/dist', { recursive: true });
 
+// Plugin that turns `import './<file>.css'` into JS that adds the <style> tag
+const inlineCss: esbuild.Plugin = {
+  name: 'inline-css',
+  setup(build) {
+    build.onLoad({ filter: /\.css$/ }, async (args) => {
+      // Read and minify the CSS
+      const css = await esbuild.build({ entryPoints: [args.path], bundle: true, minify: true, write: false });
+      const text = JSON.stringify(css.outputFiles[0]!.text);
+      return {
+        contents: `const s = document.createElement('style'); s.textContent = ${text}; document.head.append(s);`,
+        loader: 'js', // treat content as JavaScript, not CSS
+        watchFiles: [args.path],
+      };
+    });
+  },
+};
+
 // Settings used by both builds
 const shared: esbuild.BuildOptions = {
   outdir: 'public/dist',
   bundle: true,
   minify: true,     // make it as small as possible
   target: 'es2020', // JavaScript version to produce
+  plugins: [inlineCss],
   logLevel: 'info'  // print build results and errors in the terminal
 };
 
