@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { DEV_SERVER } from './e2e/server.js';
 
 /**
  * Read environment variables from file.
@@ -37,12 +38,12 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], permissions: ['local-network-access'] },
     },
 
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      use: { ...devices['Desktop Firefox'], permissions: ['local-network-access'] },
     },
 
     {
@@ -72,9 +73,12 @@ export default defineConfig({
   ],
 
   /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
+  webServer: {
+    command: 'npm run dev', // builds and serves public/
+    url: `${DEV_SERVER}/dist/main-bundle.js`,
+    reuseExistingServer: !process.env.CI,
+    // show what the dev server prints
+    // stdout: 'pipe', 
+    // stderr: 'pipe',
+  },
 });

@@ -1,0 +1,4 @@
+{
+  "//": "Dev server port. This is used by esbuild (build.mjs) and the Playwright tests (playwright.config.ts and e2e/run-bookmarklet.ts).",
+  "port": 9000
+}

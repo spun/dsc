@@ -1,6 +1,7 @@
 import * as esbuild from 'esbuild'
 import { watch } from 'node:fs';
 import { cp, mkdir, rm } from 'node:fs/promises';
+import config from './dev.config.json' with { type: 'json' };
 
 
 // Copies everything inside src-web/ into public/
@@ -28,8 +29,8 @@ if (dev) {
   await bundled.watch();
   // Copy the site again when anything in src-web/ changes
   watch('src-web', { recursive: true }, () => copyWeb().catch(console.error));
-  // Serve public/ at http://localhost:9000
-  const { port } = await bundled.serve({ servedir: 'public', port: 9000, cors: { origin: '*' } });
+  // Serve public/ at http://localhost:<port>
+  const { port } = await bundled.serve({ servedir: 'public', port: config.port, cors: { origin: '*' } });
   console.log(`http://localhost:${port}`);
 } else {
   try {
