@@ -136,7 +136,8 @@ async function getFormats() {
       const playerResponse: RawPlayerResponse = await getPlayerResponseFromApi(urlVideoId);
       return getFormatsUsingYtPlayerPlayerResponse(playerResponse);
     } catch (e) {
-      throw new Error(`getPlayerResponseFromApi failed: ${e}`, { cause: e });
+      const message = e instanceof Error ? e.message : String(e);
+      throw new Error(`getPlayerResponseFromApi failed: ${message}`, { cause: e });
     }
   }
   throw new Error();
@@ -192,6 +193,9 @@ async function downloadSubtitle(subtitleData: YtPopupElementData) {
   // Fetch subtitle content
   if (!subtitleData.extras) return;
   const { baseUrl } = subtitleData.extras;
+  if (typeof baseUrl !== 'string') {
+    throw new Error('Missing or invalid baseUrl in extras');
+  }
   const response = await fetch(`${baseUrl}&fmt=json3`);
   const json: TimedText = await response.json();
 
@@ -242,7 +246,7 @@ async function main(): Promise<void> {
     const subtitleItems: PopupItem[] = availableSubtitles.map(item => ({
       headlineText: item.headlineText,
       supportingText: item.supportingText,
-      onClick: async () => { downloadSubtitle(item) }
+      onClick: async () => { await downloadSubtitle(item) }
     }))
 
     // Show popup

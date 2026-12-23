@@ -7,7 +7,7 @@
   "scripts": {
     "build": "tsc --noEmit && node build.mts",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "lint": "oxlint --deny-warnings src-bookmarklet"
+    "lint": "oxlint --type-aware --deny-warnings src-bookmarklet"
   },
   "author": "",
   "license": "ISC",
@@ -15,6 +15,7 @@
     "@types/node": "^26.6.12",
     "esbuild": "0.28.2",
     "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "typescript": "^7.1.2"
   },
   "allowScripts": {

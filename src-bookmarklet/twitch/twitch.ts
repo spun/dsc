@@ -255,7 +255,7 @@ async function main(): Promise<void> {
         const items: PopupItem[] = availableM3u8.map(item => ({
           headlineText: item.format.name,
           supportingText: item.format.urlSegment,
-          onClick: async () => { downloadM3u8(item) }
+          onClick: async () => { await downloadM3u8(item) }
         }))
         popup.setState({ type: 'Success', list: items })
       } else {
