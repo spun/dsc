@@ -6,13 +6,15 @@
   "//NOTE": "esbuild strips types but doesn't check them. We run tsc to warn us about type errors.",
   "scripts": {
     "build": "tsc --noEmit && node build.mts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "oxlint --deny-warnings src-bookmarklet"
   },
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^26.6.12",
     "esbuild": "0.28.2",
+    "oxlint": "^1.99.0",
     "typescript": "^7.1.2"
   },
   "allowScripts": {
