@@ -209,6 +209,28 @@ async function transformRelativeM3u8ToFullPath(url: string): Promise<string> {
 }
 
 /**
+ * Some browsers (Chromium) try to display the m3u8 file instead of downloading it
+ *  when we navigate to the m3u8 link. We need to get the file ourselves instead.
+ * @param url The url of the m3u8 file.
+ * @param filename The name of the new file.
+ */
+async function downloadM3u8Url(url: string, filename: string) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Download failed: ${response.status}`);
+  // Read the whole file into memory as a "Blob"
+  const blob = await response.blob();
+  // Create a temporary blob: URL that points to that data
+  const blobUrl = URL.createObjectURL(blob);
+  // invisible link that saves instead of opening
+  const a = document.createElement('a');
+  a.href = blobUrl;
+  a.download = filename;
+  a.click();
+  // Release the memory after giving the download time to start
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 10_000);
+}
+
+/**
  * Download some string content as a m3u8 file
  * @param filename The name of the new file.
  * @param content The content of the new file.
@@ -231,7 +253,7 @@ async function main(): Promise<void> {
   if (channelName) {
     const clientId = getClientId();
     const liveManifestUrl = await getManifestLiveUrl(channelName, clientId);
-    window.location.href = liveManifestUrl;
+    downloadM3u8Url(liveManifestUrl, `${channelName}.m3u8`)
   } else {
     // Display our loading Popup instead of waiting for the results
     const popup = new Popup("#9147ff", "#ffffff")
