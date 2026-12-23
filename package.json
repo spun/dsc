@@ -7,6 +7,8 @@
   "scripts": {
     "build": "tsc --noEmit && node build.mts",
     "dev": "concurrently \"tsc --noEmit --watch --preserveWatchOutput\" \"node build.mts --watch\"",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
     "lint": "oxlint --type-aware --deny-warnings src-bookmarklet e2e",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -21,6 +23,7 @@
     "concurrently": "^10.1.0",
     "esbuild": "0.28.2",
     "happy-dom": "^21.0.4",
+    "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
     "oxlint-tsgolint": "^7.1.2000",
     "typescript": "^7.1.2",
