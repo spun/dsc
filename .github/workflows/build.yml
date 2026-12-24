@@ -1,19 +1,18 @@
-name: build
+name: Pull request checks
 
 on:
   pull_request:
     branches: [master]
 
 jobs:
-  build:
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-
+    timeout-minutes: 10
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
 
-      - name: Setup Node.js ⚙️
+      - name: Setup Node ⚙️
         uses: actions/setup-node@v7
         with:
           node-version: "24"
@@ -22,7 +21,7 @@ jobs:
       - name: Install dependencies 🔧
         run: npm ci
 
-      - name: Format check 🎨
+      - name: Format check 📐
         run: npm run fmt:check
 
       - name: Lint check 🧹
@@ -34,15 +33,23 @@ jobs:
       - name: Run local tests 🧪
         run: npm test
 
-      - name: Install Playwright browsers 🎭
-        run: npx playwright install --with-deps
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble # match playwright version from project
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Setup Node ⚙️
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies 🔧
+        run: npm ci
 
       - name: Run e2e tests 🌐
         run: npm run test:e2e
-
-      # - uses: actions/upload-artifact@v4
-      #   if: ${{ !cancelled() }}
-      #   with:
-      #     name: playwright-report
-      #     path: playwright-report/
-      #     retention-days: 30
