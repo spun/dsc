@@ -25,7 +25,7 @@ const inlineCss: esbuild.Plugin = {
         minify: true,
         write: false,
       });
-      const text = JSON.stringify(css.outputFiles[0]!.text);
+      const text = JSON.stringify(css.outputFiles[0]?.text);
       return {
         contents: `const s = document.createElement('style'); s.textContent = ${text}; document.head.append(s);`,
         loader: "js", // treat content as JavaScript, not CSS
