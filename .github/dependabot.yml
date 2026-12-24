@@ -11,7 +11,7 @@ updates:
       typescript:
         patterns:
           - "ts-jest"
-          - "typescript"    
+          - "typescript"
       updates:
         patterns: ["*"]
 

@@ -9,7 +9,6 @@ NOTE: Don't use relative sizes like rem. We cannot control/override
   --dsc-color-on-surface: rgb(25 28 32);
   --dsc-color-primary: rgb(214 210 210);
   --dsc-color-on-primary: rgb(31 31 31);
-
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,7 +32,9 @@ NOTE: Don't use relative sizes like rem. We cannot control/override
   background: var(--dsc-color-surface);
   color: var(--dsc-color-on-surface);
   border-radius: 4px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.19),
+    0 6px 6px rgba(0, 0, 0, 0.23);
   animation: animateElement linear 0.3s;
   transition: opacity 0.3s ease-out;
 }

@@ -1,21 +1,26 @@
 // For format details, see https://aka.ms/devcontainer.json.
 {
-	"name": "Node.js & TypeScript",
-	"image": "mcr.microsoft.com/devcontainers/typescript-node:24-trixie",
+  "name": "Node.js & TypeScript",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:24-trixie",
 
-	// List of ports inside the container available locally.
-	"forwardPorts": [9000],
+  // List of ports inside the container available locally.
+  "forwardPorts": [9000],
 
-	// Configure tool-specific properties.
-	"customizations": {
-		"vscode": {
-			"extensions": [
-				"pflannery.vscode-versionlens"
-			]
-		}
-	},
+  // Configure tool-specific properties.
+  "customizations": {
+    "vscode": {
+      "extensions": ["pflannery.vscode-versionlens", "oxc.oxc-vscode", "-dbaeumer.vscode-eslint"],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "oxc.oxc-vscode",
+        "[typescript]": {
+          "editor.defaultFormatter": "oxc.oxc-vscode"
+        }
+      }
+    }
+  },
 
-	"containerEnv": {
-		"HOME": "/home/node"
-	}
+  "containerEnv": {
+    "HOME": "/home/node"
+  }
 }
