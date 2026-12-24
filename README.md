@@ -81,6 +81,12 @@ npm run test:e2e
 
 These e2e tests will run the bookmarklet final code. The tests make use of [Playwright](https://playwright.dev/) to open a page in a browser and insert the bookmark script.
 
+NOTE: Before running the e2e tests, we might need to download the browsers and the system libraries required to run them.
+
+```bash
+npx playwright install --with-deps
+```
+
 In order to serve the correct files, a `build` will be done before running the tests.
 
 NOTE: These tests make real connections to the supported pages. Because of that, test results could be flaky (page down, timeout, etc.), but it will give us the best representation of an user running the bookmarklet.
