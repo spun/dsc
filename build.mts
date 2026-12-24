@@ -41,7 +41,7 @@ const shared: esbuild.BuildOptions = {
   bundle: true,
   minify: true, // make it as small as possible
   target: "es2020", // JavaScript version to produce
-  // plugins: [inlineCss],
+  plugins: [inlineCss],
   logLevel: "info", // print build results and errors in the terminal
 };
 
