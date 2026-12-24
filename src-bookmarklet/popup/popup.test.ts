@@ -40,16 +40,14 @@ describe("Popup", () => {
     popup.show();
     // Check that is not currently minimized
     let element = document.getElementById(popup.rootId);
-    expect(element).not.toBeNull();
-    expect(element!.classList.contains("minimized")).toBe(false);
+    assert.exists(element, "popup not found");
+    expect(element.classList.contains("minimized")).toBe(false);
     // Toggle to minify and check the expected minified class is added
     popup.toggle();
-    element = document.getElementById(popup.rootId);
-    expect(element!.classList.contains("minimized")).toBe(true);
+    expect(element.classList.contains("minimized")).toBe(true);
     // Toggle to restore and check the minified class has been removed
     popup.toggle();
-    element = document.getElementById(popup.rootId);
-    expect(element!.classList.contains("minimized")).toBe(false);
+    expect(element.classList.contains("minimized")).toBe(false);
   });
 
   test("should display loading spinner on loading state", () => {
@@ -84,7 +82,7 @@ describe("Popup", () => {
         {
           headlineText: "Item 1",
           supportingText: "Details about item 1",
-          onClick: vi.fn(),
+          onClick: vi.fn<() => void>(),
         },
       ],
     });
@@ -134,7 +132,7 @@ describe("Popup", () => {
         {
           headlineText: "Item 1",
           supportingText: "Details about item 1",
-          onClick: vi.fn(),
+          onClick: vi.fn<() => void>(),
         },
       ],
     });
@@ -158,7 +156,7 @@ describe("Popup", () => {
         {
           headlineText: "Item 1",
           supportingText: "Details about item 1",
-          onClick: vi.fn(),
+          onClick: vi.fn<() => void>(),
         },
       ],
     });
@@ -181,7 +179,7 @@ describe("Popup", () => {
         {
           headlineText: "Item 1",
           supportingText: "Details about item 1",
-          onClick: vi.fn(),
+          onClick: vi.fn<() => void>(),
         },
       ],
     });
@@ -205,7 +203,7 @@ describe("Popup", () => {
         {
           headlineText: "Item 1",
           supportingText: "Details about item 1",
-          onClick: vi.fn(),
+          onClick: vi.fn<() => void>(),
         },
       ],
     });
@@ -218,7 +216,7 @@ describe("Popup", () => {
 
   test("should call onClick when list item is clicked", () => {
     popup.show();
-    const handleClick = vi.fn();
+    const handleClick = vi.fn<() => void>();
     // Populate popup
     popup.setState({
       type: "Success",

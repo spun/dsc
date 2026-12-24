@@ -106,7 +106,7 @@ function getVodIdType2(url: string) {
  */
 function getVodId() {
   const locationUrl = window.location.href;
-  return getVodIdType1(locationUrl) || getVodIdType2(locationUrl);
+  return getVodIdType1(locationUrl) ?? getVodIdType2(locationUrl);
 }
 
 /**
@@ -131,14 +131,14 @@ async function getAllM3u8FromSupportedFormats(
     });
 
     // Check all URLs in parallel
-    return await Promise.all(promises);
+    return Promise.all(promises);
   };
 
   // Only check legacy format urls if we were not able to find a valid result from the modern format set
   let availableResults = (await checkFormats(supportedFormats.modern)).filter(
     (result) => result.isAvailable,
   );
-  if (availableResults.length == 0) {
+  if (availableResults.length === 0) {
     console.log("Checking legacy formats.");
     availableResults = (await checkFormats(supportedFormats.legacy)).filter(
       (result) => result.isAvailable,

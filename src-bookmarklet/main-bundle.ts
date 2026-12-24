@@ -7,7 +7,7 @@ import mixer from "./mixer/mixer";
 
 (() => {
   // Check current domain
-  switch (document.domain) {
+  switch (location.hostname) {
     case "www.youtube.com":
       void youtube();
       break;
@@ -19,7 +19,7 @@ import mixer from "./mixer/mixer";
       mixer();
       break;
     default:
-      console.log(`Unknown domain: ${document.domain}`);
+      console.log(`Unknown domain: ${location.hostname}`);
       break;
   }
 })();

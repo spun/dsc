@@ -66,8 +66,8 @@ async function getAccessTokenResponse(
   });
 
   // Return data in JSON format
-  const dataJson = await response.json();
-  return dataJson;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  return (await response.json()) as ApiResponse;
 }
 
 export async function getLiveAccessToken(

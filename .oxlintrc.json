@@ -1,11 +1,34 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc"],
+  "plugins": ["typescript", "unicorn", "oxc", "import", "vitest"],
   "categories": {
     "correctness": "error",
-    "suspicious": "warn"
+    "suspicious": "error"
   },
-  "rules": {},
+  "rules": {
+    "eslint/eqeqeq": "error",
+    "import/no-cycle": "error",
+    "typescript/no-deprecated": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-unnecessary-condition": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/prefer-nullish-coalescing": "error",
+    "typescript/return-await": "error",
+    "vitest/no-focused-tests": "error"
+    // Maybe
+    // "require-await": "error",
+    // "require-unicode-regexp": "error",
+    // "typescript/no-unsafe-assignment": "error",
+    // "typescript/no-unsafe-member-access": "error",
+    // "typescript/strict-boolean-expressions": "error",
+    // "unicorn/no-lonely-if": "error",
+    // "unicorn/prefer-dom-node-append": "error",
+    // "unicorn/prefer-dom-node-remove": "error",
+    // "unicorn/prefer-string-replace-all": "error",
+    // "unicorn/prefer-type-error": "error",
+  },
   "env": {
     "builtin": true
   }
