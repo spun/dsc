@@ -25,7 +25,7 @@ const inlineCss: esbuild.Plugin = {
         minify: true,
         write: false,
       });
-      const text = JSON.stringify(css.outputFiles[0]!.text);
+      const text = JSON.stringify(css.outputFiles[0]?.text);
       return {
         contents: `const s = document.createElement('style'); s.textContent = ${text}; document.head.append(s);`,
         loader: "js", // treat content as JavaScript, not CSS
@@ -41,7 +41,7 @@ const shared: esbuild.BuildOptions = {
   bundle: true,
   minify: true, // make it as small as possible
   target: "es2020", // JavaScript version to produce
-  plugins: [inlineCss],
+  // plugins: [inlineCss],
   logLevel: "info", // print build results and errors in the terminal
 };
 
