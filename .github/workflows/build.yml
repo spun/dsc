@@ -33,11 +33,25 @@ jobs:
       - name: Run local tests 🧪
         run: npm test
 
+  playwright-version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Read Playwright version 🔢
+        id: read
+        run: echo "version=$(npm run --silent playwright:version)" >> "$GITHUB_OUTPUT"
+
   e2e:
+    needs: playwright-version
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container:
-      image: mcr.microsoft.com/playwright:v1.66.1-noble # match playwright version from project
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }} # match playwright version from project
       options: --user 1001 # set runner's user. Firefox fails as root
     steps:
       - name: Checkout 🛎️
