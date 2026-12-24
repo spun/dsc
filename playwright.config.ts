@@ -1,5 +1,5 @@
-import { defineConfig, devices } from '@playwright/test';
-import { DEV_SERVER } from './e2e/server.js';
+import { defineConfig, devices } from "@playwright/test";
+import { DEV_SERVER } from "./e2e/server.js";
 
 /**
  * Read environment variables from file.
@@ -13,7 +13,7 @@ import { DEV_SERVER } from './e2e/server.js';
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
-  testDir: './e2e',
+  testDir: "./e2e",
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -24,31 +24,31 @@ export default defineConfig({
   // workers: process.env.CI ? 1 : undefined, // this was the default value, we change it to remove ts errors
   ...(process.env.CI ? { workers: 1 } : {}),
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: "html",
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: "on-first-retry",
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'], permissions: ['local-network-access'] },
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"], permissions: ["local-network-access"] },
     },
 
     {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'], permissions: ['local-network-access'] },
+      name: "firefox",
+      use: { ...devices["Desktop Firefox"], permissions: ["local-network-access"] },
     },
 
     {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      name: "webkit",
+      use: { ...devices["Desktop Safari"] },
     },
 
     /* Test against mobile viewports. */
@@ -74,11 +74,11 @@ export default defineConfig({
 
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: 'npm run dev', // builds and serves public/
+    command: "npm run dev", // builds and serves public/
     url: `${DEV_SERVER}/dist/main-bundle.js`,
     reuseExistingServer: !process.env.CI,
     // show what the dev server prints
-    // stdout: 'pipe', 
+    // stdout: 'pipe',
     // stderr: 'pipe',
   },
 });

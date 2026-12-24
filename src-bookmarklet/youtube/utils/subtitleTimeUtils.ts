@@ -1,8 +1,8 @@
 interface TimeStamp {
-  hours: number
-  minutes: number
-  seconds: number
-  milliseconds: number
+  hours: number;
+  minutes: number;
+  seconds: number;
+  milliseconds: number;
 }
 
 /**
@@ -25,10 +25,10 @@ export function millisecondsToTimeStamp(millisecondsInput: number): TimeStamp {
  * Converts a TimeStamp to a SRT file time format
  */
 export function timeStampToSrtTime(timeStamp: TimeStamp): string {
-  const hours = timeStamp.hours.toString().padStart(2, '0');
-  const minutes = timeStamp.minutes.toString().padStart(2, '0');
-  const seconds = timeStamp.seconds.toString().padStart(2, '0');
-  const milliseconds = timeStamp.milliseconds.toString().padStart(3, '0');
+  const hours = timeStamp.hours.toString().padStart(2, "0");
+  const minutes = timeStamp.minutes.toString().padStart(2, "0");
+  const seconds = timeStamp.seconds.toString().padStart(2, "0");
+  const milliseconds = timeStamp.milliseconds.toString().padStart(3, "0");
   return `${hours}:${minutes}:${seconds},${milliseconds}`;
 }
 
@@ -36,7 +36,7 @@ export function timeStampToSrtTime(timeStamp: TimeStamp): string {
  * Converts a milisecconds time number to a SRT file time format
  */
 export function millisecondsToSrtTime(milliseconds: number): string {
-  const msValue = (milliseconds >= 0) ? milliseconds : 0;
+  const msValue = milliseconds >= 0 ? milliseconds : 0;
   const timeStamp = millisecondsToTimeStamp(msValue);
   return timeStampToSrtTime(timeStamp);
 }

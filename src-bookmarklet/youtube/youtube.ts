@@ -1,19 +1,19 @@
 // Video format dictionary
-import { getYtItagInfo } from './formats';
+import { getYtItagInfo } from "./formats";
 // Subtitle time formats util
-import { millisecondsToSrtTime } from './utils/subtitleTimeUtils';
+import { millisecondsToSrtTime } from "./utils/subtitleTimeUtils";
 // UI popup
-import { Popup, type PopupItem } from '../popup/popup';
-import type { YtPlayer, RawPlayerResponse } from './model/YtPlayer';
-import type { YtCfg } from './model/YtCfg';
-import type TimedText from './model/TimedText';
+import { Popup, type PopupItem } from "../popup/popup";
+import type { YtPlayer, RawPlayerResponse } from "./model/YtPlayer";
+import type { YtCfg } from "./model/YtCfg";
+import type TimedText from "./model/TimedText";
 
 declare const ytplayer: YtPlayer;
 declare const ytcfg: YtCfg;
 
 enum ElementType {
-  VIDEO = 'element_type_video',
-  SUBTITLE = 'element_type_subtitle',
+  VIDEO = "element_type_video",
+  SUBTITLE = "element_type_subtitle",
 }
 
 interface YtPopupElementData extends PopupItem {
@@ -28,7 +28,7 @@ function getVideoIdFromUrl(urlString: string) {
   if (match) {
     return match[2];
   }
-  return '';
+  return "";
 }
 
 // Extract available formats from the player response
@@ -40,8 +40,7 @@ function getFormatsUsingYtPlayerPlayerResponse(playerResponseJSON: RawPlayerResp
   const allFormats = baseFormats.concat(adaptiveFormats).filter((item) => item);
 
   // Title that we are going to append to the url to force the download
-  const videoTitle = escape(playerResponseJSON.videoDetails.title.replace(/"/g, ''))
-    || 'download';
+  const videoTitle = escape(playerResponseJSON.videoDetails.title.replace(/"/g, "")) || "download";
 
   const result: YtPopupElementData[] = [];
   allFormats.forEach((item) => {
@@ -49,8 +48,8 @@ function getFormatsUsingYtPlayerPlayerResponse(playerResponseJSON: RawPlayerResp
     // Add to results
     result.push({
       headlineText: itagInfo.text,
-      supportingText: itagInfo.subtext || item.size || item.quality || '',
-      onClick: () => { },
+      supportingText: itagInfo.subtext || item.size || item.quality || "",
+      onClick: () => {},
       url: `${item.url}&title=${videoTitle}`,
     });
   });
@@ -85,8 +84,8 @@ async function getPlayerResponseFromApi(videoId: string) {
 
   // Api post fetch request
   const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
   return response.json();
@@ -105,7 +104,7 @@ async function getFormats() {
   // If we can't get the video id, we probably are in a page that doesn't contain any
   // video. So we skip all the methods and fail the promise.
   // TODO: Improve error messages
-  if (urlVideoId !== undefined && urlVideoId !== '') {
+  if (urlVideoId !== undefined && urlVideoId !== "") {
     // While browsing the webpage as a SPA, the values from "ytplayer" get "stuck"
     // with old values (from the first page visited) and only a page refresh can fix this
     // situation. We don't know if there is a way to get the new "ytplayer" values
@@ -153,7 +152,7 @@ function getAvailableSubtitles(): YtPopupElementData[] {
   // If we can't get the video id, we probably are in a page that doesn't contain any
   // video. So we skip all the methods and fail the promise.
   // TODO: Improve error messages
-  if (urlVideoId !== '') {
+  if (urlVideoId !== "") {
     // While browsing the webpage as a SPA, the values from "ytplayer" get "stuck"
     // with old values (from the first page visited) and only a page refresh can fix this
     // situation. We don't know if there is a way to get the new "ytplayer" values
@@ -174,8 +173,8 @@ function getAvailableSubtitles(): YtPopupElementData[] {
     const result: YtPopupElementData[] = tracks.map((track) => ({
       headlineText: track.name.simpleText,
       supportingText: `Subtitle ${track.languageCode}`,
-      onClick: () => { },
-      url: '',
+      onClick: () => {},
+      url: "",
       extras: {
         baseUrl: track.baseUrl,
       },
@@ -193,29 +192,31 @@ async function downloadSubtitle(subtitleData: YtPopupElementData) {
   // Fetch subtitle content
   if (!subtitleData.extras) return;
   const { baseUrl } = subtitleData.extras;
-  if (typeof baseUrl !== 'string') {
-    throw new Error('Missing or invalid baseUrl in extras');
+  if (typeof baseUrl !== "string") {
+    throw new Error("Missing or invalid baseUrl in extras");
   }
   const response = await fetch(`${baseUrl}&fmt=json3`);
   const json: TimedText = await response.json();
 
   // Transform to srt format
-  let result = '';
+  let result = "";
   let subtitleIndex = 1;
   json.events.forEach((line) => {
     if (line.tStartMs && line.dDurationMs && line.segs) {
-      result += (`${subtitleIndex}\r\n`);
+      result += `${subtitleIndex}\r\n`;
       result += `${millisecondsToSrtTime(line.tStartMs)} --> ${millisecondsToSrtTime(line.tStartMs + line.dDurationMs)}\r\n`;
-      line.segs.forEach((segment) => { result += (`${segment.utf8}\r\n`); });
-      result += ('\r\n');
+      line.segs.forEach((segment) => {
+        result += `${segment.utf8}\r\n`;
+      });
+      result += "\r\n";
       subtitleIndex += 1;
     }
   });
 
   // Trigger file download
-  const filename = 'subtitle.srt';
-  const blob = new Blob([result], { type: 'text/plain' });
-  const elem = window.document.createElement('a');
+  const filename = "subtitle.srt";
+  const blob = new Blob([result], { type: "text/plain" });
+  const elem = window.document.createElement("a");
   elem.href = window.URL.createObjectURL(blob);
   elem.download = filename;
   // Add to dom
@@ -233,32 +234,36 @@ async function main(): Promise<void> {
   try {
     // VIDEO FORMATS
     const formatResults = await getFormats();
-    console.log("formatResults", formatResults)
-    const videoItems: PopupItem[] = formatResults.map(item => ({
+    console.log("formatResults", formatResults);
+    const videoItems: PopupItem[] = formatResults.map((item) => ({
       headlineText: item.headlineText,
       supportingText: item.supportingText,
-      onClick: async () => { window.location.href = item.url; }
-    }))
+      onClick: async () => {
+        window.location.href = item.url;
+      },
+    }));
 
     // SUBTITLES
     const availableSubtitles = getAvailableSubtitles();
     // Add all available subtitle to the list
-    const subtitleItems: PopupItem[] = availableSubtitles.map(item => ({
+    const subtitleItems: PopupItem[] = availableSubtitles.map((item) => ({
       headlineText: item.headlineText,
       supportingText: item.supportingText,
-      onClick: async () => { await downloadSubtitle(item) }
-    }))
+      onClick: async () => {
+        await downloadSubtitle(item);
+      },
+    }));
 
     // Show popup
-    popup.setState({ type: 'Success', list: [...videoItems, ...subtitleItems] })
+    popup.setState({ type: "Success", list: [...videoItems, ...subtitleItems] });
     popup.show();
   } catch (error) {
     if (error instanceof Error) {
-      console.warn('An error occurred', error);
-      popup.setState({ type: 'Error', message: error.message })
+      console.warn("An error occurred", error);
+      popup.setState({ type: "Error", message: error.message });
     } else {
-      console.warn('Unknown error:', error);
-      popup.setState({ type: 'Error', message: 'Something went wrong' })
+      console.warn("Unknown error:", error);
+      popup.setState({ type: "Error", message: "Something went wrong" });
     }
   }
 }

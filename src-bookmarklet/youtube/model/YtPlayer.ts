@@ -6,36 +6,36 @@ interface Format {
 }
 
 interface StreamingData {
-  formats: Format[]
-  adaptiveFormats: Format[]
+  formats: Format[];
+  adaptiveFormats: Format[];
 }
 
 interface VideoDetails {
-  title: string
+  title: string;
 }
 
 interface CaptionName {
-  simpleText: string
+  simpleText: string;
 }
 
 interface CaptionTrack {
-  baseUrl: string
-  languageCode: string
-  name: CaptionName
+  baseUrl: string;
+  languageCode: string;
+  name: CaptionName;
 }
 
 interface PlayerCaptionsTracklistRenderer {
-  captionTracks: CaptionTrack[]
+  captionTracks: CaptionTrack[];
 }
 
 interface Captions {
-  playerCaptionsTracklistRenderer: PlayerCaptionsTracklistRenderer
+  playerCaptionsTracklistRenderer: PlayerCaptionsTracklistRenderer;
 }
 
 export interface RawPlayerResponse {
-  streamingData: StreamingData
-  videoDetails: VideoDetails
-  captions: Captions
+  streamingData: StreamingData;
+  videoDetails: VideoDetails;
+  captions: Captions;
 }
 
 interface Args {

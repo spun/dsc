@@ -8,9 +8,7 @@
       "es2022.error", // Errors with cause
       "dom"
     ],
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "noEmit": true,
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,
@@ -21,13 +19,7 @@
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
-    "skipLibCheck": true,
+    "skipLibCheck": true
   },
-  "include": [
-    "src-bookmarklet/**/*.ts",
-    "e2e/**/*.ts",
-    "*.config.ts",
-    "*.config.mts",
-    "build.mts"
-  ]
+  "include": ["src-bookmarklet/**/*.ts", "e2e/**/*.ts", "*.config.ts", "*.config.mts", "build.mts"]
 }
