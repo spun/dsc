@@ -37,10 +37,11 @@ function getFormatsUsingYtPlayerPlayerResponse(playerResponseJSON: RawPlayerResp
     formats: baseFormats, // Base formats (Video + Audio)
     adaptiveFormats, // Adaptative formats (separate video and audio)
   } = playerResponseJSON.streamingData;
-  const allFormats = baseFormats.concat(adaptiveFormats).filter((item) => item);
+  const allFormats = baseFormats.concat(adaptiveFormats);
 
   // Title that we are going to append to the url to force the download
-  const videoTitle = escape(playerResponseJSON.videoDetails.title.replace(/"/g, "")) || "download";
+  const videoTitle =
+    encodeURIComponent(playerResponseJSON.videoDetails.title.replace(/"/g, "")) || "download";
 
   const result: YtPopupElementData[] = [];
   allFormats.forEach((item) => {
@@ -48,7 +49,7 @@ function getFormatsUsingYtPlayerPlayerResponse(playerResponseJSON: RawPlayerResp
     // Add to results
     result.push({
       headlineText: itagInfo.text,
-      supportingText: itagInfo.subtext || item.size || item.quality || "",
+      supportingText: itagInfo.subtext /* ?? item.size ?? item.quality ?? "" */,
       onClick: () => {},
       url: `${item.url}&title=${videoTitle}`,
     });
@@ -57,14 +58,16 @@ function getFormatsUsingYtPlayerPlayerResponse(playerResponseJSON: RawPlayerResp
 }
 
 // Method 2: Extract player_response using an api request
-async function getPlayerResponseFromApi(videoId: string) {
+async function getPlayerResponseFromApi(videoId: string): Promise<RawPlayerResponse> {
   // Extract api values from window
   const {
-    INNERTUBE_API_KEY,
-    INNERTUBE_CONTEXT_CLIENT_VERSION,
-    INNERTUBE_CONTEXT_HL,
-    INNERTUBE_CONTEXT_CLIENT_NAME,
-  } = ytcfg.data_;
+    data_: {
+      INNERTUBE_API_KEY,
+      INNERTUBE_CONTEXT_CLIENT_VERSION,
+      INNERTUBE_CONTEXT_HL,
+      INNERTUBE_CONTEXT_CLIENT_NAME,
+    },
+  } = ytcfg;
 
   // Create body for the api request
   const data = {
@@ -88,7 +91,9 @@ async function getPlayerResponseFromApi(videoId: string) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
-  return response.json();
+
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  return response.json() as Promise<RawPlayerResponse>;
 }
 
 /**
@@ -113,7 +118,7 @@ async function getFormats() {
     // we'll get all the data using the method 2 that makes a new request and doesn't
     // depend on "ytplayer".
     let isYtPlayerDataAvailable = false;
-    const jsVideoId = ytplayer?.config?.args?.video_id;
+    const jsVideoId = ytplayer.config.args.video_id;
     if (jsVideoId) {
       if (urlVideoId === jsVideoId) {
         isYtPlayerDataAvailable = true;
@@ -122,7 +127,7 @@ async function getFormats() {
 
     // Method 1: Using the property "player_response" from the "ytplayer"
     // variable that we can use when we are in a video webpage.
-    if (isYtPlayerDataAvailable === true && ytplayer?.config?.args?.raw_player_response) {
+    if (isYtPlayerDataAvailable) {
       console.info('Using method 1, "getFormatsUsingYtPlayerPlayerResponse"');
       const playerResponse = ytplayer.config.args.raw_player_response;
       return getFormatsUsingYtPlayerPlayerResponse(playerResponse);
@@ -158,7 +163,7 @@ function getAvailableSubtitles(): YtPopupElementData[] {
     // situation. We don't know if there is a way to get the new "ytplayer" values
     // from another property, but until then, we check "ytplayer" and make sure that
     // it holds the values of the current webpage video.
-    const jsVideoId = ytplayer?.config?.args?.video_id;
+    const jsVideoId = ytplayer.config.args.video_id;
     if (!jsVideoId || jsVideoId !== urlVideoId) {
       // We don't have an alternative solution to list available subtitles.
       return [];

@@ -585,7 +585,7 @@ function printResolution(format: YtDlFormat): string {
     return `${format.width} x ${format.height}`;
   }
   if (format.width || format.height) {
-    return `${format.width || format.height}`;
+    return `${format.width ?? format.height}`;
   }
   return "";
 }

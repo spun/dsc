@@ -23,7 +23,7 @@ function loadFullScript() {
 (() => {
   // Check current domain
   let s;
-  switch (document.domain) {
+  switch (location.hostname) {
     case "www.youtube.com":
       s = import("./youtube/youtube");
       break;
@@ -35,7 +35,7 @@ function loadFullScript() {
       s = import("./mixer/mixer");
       break;
     default:
-      console.log(`Unknown domain: ${document.domain}`);
+      console.log(`Unknown domain: ${location.hostname}`);
       break;
   }
 

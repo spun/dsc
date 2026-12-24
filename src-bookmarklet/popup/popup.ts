@@ -1,4 +1,4 @@
-import "./popup.css";
+import _ from "./popup.css";
 
 interface PopupItem {
   headlineText: string;
@@ -156,7 +156,7 @@ class Popup {
     listItem.classList.add("list-item");
     // Link wrapper
     const link = document.createElement("a");
-    link.onclick = item.onClick;
+    link.addEventListener("click", item.onClick);
     listItem.appendChild(link);
     // Item title
     const title = document.createElement("p");
