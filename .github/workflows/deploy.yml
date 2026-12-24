@@ -5,7 +5,6 @@ on:
   # Runs on pushes targeting the default branch
   push:
     branches: ["master"]
-  workflow_dispatch:
 
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
 # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
@@ -105,20 +104,20 @@ jobs:
           path: ./public
 
   # Deployment job
-  # deploy:
-  #   needs: build
-  #   runs-on: ubuntu-latest
-  #   timeout-minutes: 10
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
 
-  #   permissions:
-  #     pages: write
-  #     id-token: write
+    permissions:
+      pages: write
+      id-token: write
 
-  #   environment:
-  #     name: github-pages
-  #     url: ${{ steps.deployment.outputs.page_url }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
-  #   steps:
-  #     - name: Deploy to GitHub Pages 🚀
-  #       id: deployment
-  #       uses: actions/deploy-pages@v5
+    steps:
+      - name: Deploy to GitHub Pages 🚀
+        id: deployment
+        uses: actions/deploy-pages@v5
