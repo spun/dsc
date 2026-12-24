@@ -60,11 +60,13 @@ function getFormatsUsingYtPlayerPlayerResponse(playerResponseJSON: RawPlayerResp
 async function getPlayerResponseFromApi(videoId: string) {
   // Extract api values from window
   const {
-    INNERTUBE_API_KEY,
-    INNERTUBE_CONTEXT_CLIENT_VERSION,
-    INNERTUBE_CONTEXT_HL,
-    INNERTUBE_CONTEXT_CLIENT_NAME,
-  } = ytcfg.data_;
+    data_: {
+      INNERTUBE_API_KEY,
+      INNERTUBE_CONTEXT_CLIENT_VERSION,
+      INNERTUBE_CONTEXT_HL,
+      INNERTUBE_CONTEXT_CLIENT_NAME,
+    },
+  } = ytcfg;
 
   // Create body for the api request
   const data = {
@@ -122,7 +124,7 @@ async function getFormats() {
 
     // Method 1: Using the property "player_response" from the "ytplayer"
     // variable that we can use when we are in a video webpage.
-    if (isYtPlayerDataAvailable === true && ytplayer?.config?.args?.raw_player_response) {
+    if (isYtPlayerDataAvailable && ytplayer?.config?.args?.raw_player_response) {
       console.info('Using method 1, "getFormatsUsingYtPlayerPlayerResponse"');
       const playerResponse = ytplayer.config.args.raw_player_response;
       return getFormatsUsingYtPlayerPlayerResponse(playerResponse);

@@ -1,4 +1,4 @@
-import { describe, expect, test, beforeEach, vi } from "vitest";
+import { describe, expect, test, beforeEach, vi, assert } from "vitest";
 import { Popup } from "./popup";
 
 describe("Popup", () => {
@@ -27,8 +27,8 @@ describe("Popup", () => {
   test("should remove itself from the DOM when close button is clicked", () => {
     popup.show();
     // Find the close button
-    const closeButton = document.querySelector(".close-popup-button") as HTMLButtonElement;
-    expect(closeButton).not.toBeNull();
+    const closeButton = document.querySelector<HTMLButtonElement>(".close-popup-button");
+    assert.exists(closeButton, "close button not found");
     // Click the close button
     closeButton.click();
     // Check that the popup has been removed
@@ -104,8 +104,8 @@ describe("Popup", () => {
     const errorMessage = "Something went wrong";
     popup.setState({ type: "Error", message: errorMessage });
     // Check that the error element exists
-    const errorElement = document.querySelector(".error-message") as HTMLParagraphElement;
-    expect(errorElement).not.toBeNull();
+    const errorElement = document.querySelector(".error-message");
+    assert.exists(errorElement, "error-message not found");
     // Check the full text content
     expect(errorElement.textContent).toBe(`Error: ${errorMessage}`);
   });
@@ -118,7 +118,7 @@ describe("Popup", () => {
     expect(spinnerBefore).not.toBeNull();
     // Switch to an error state
     popup.setState({ type: "Error", message: "An error message" });
-    const errorElement = document.querySelector(".error-message") as HTMLParagraphElement;
+    const errorElement = document.querySelector(".error-message");
     expect(errorElement).not.toBeNull();
     // Check that the loading spinner is not displayed
     const spinnerAfter = document.querySelector(".spinner");
@@ -142,7 +142,7 @@ describe("Popup", () => {
     expect(listItemsBefore.length).toBe(1);
     // Switch to an error state
     popup.setState({ type: "Error", message: "An error message" });
-    const errorElement = document.querySelector(".error-message") as HTMLParagraphElement;
+    const errorElement = document.querySelector(".error-message");
     expect(errorElement).not.toBeNull();
     // Check that no other elements are in the list
     const listItemsAfter = document.querySelectorAll(".list-item");
@@ -231,8 +231,8 @@ describe("Popup", () => {
       ],
     });
 
-    const item = document.querySelector(".list-item a") as HTMLAnchorElement;
-    expect(item).not.toBeNull();
+    const item = document.querySelector<HTMLAnchorElement>(".list-item a");
+    assert.exists(item, "list-item a not found");
     item.click();
     expect(handleClick).toHaveBeenCalled();
   });
