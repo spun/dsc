@@ -44,9 +44,16 @@ Generate and serve the bookmarklet code.
 npm run dev
 ```
 
-### Lint
+### Format and Lint
 
-To run the linter it like this:
+**Formatter**
+
+```bash
+npm run fmt:check # just check which files need formatting
+npm run fmt       # format files
+```
+
+**Linter**
 
 ```bash
 npm run lint
