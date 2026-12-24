@@ -38,6 +38,7 @@ jobs:
     timeout-minutes: 15
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble # match playwright version from project
+      options: --user 1001 # set runner's user. Firefox fails as root
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
