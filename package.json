@@ -7,15 +7,17 @@
   "type": "module",
   "scripts": {
     "//NOTE": "esbuild strips types but doesn't check them. We run tsc to warn us about type errors.",
-    "build": "tsc --noEmit && node build.mts",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && node build.mts",
     "dev": "concurrently \"tsc --noEmit --watch --preserveWatchOutput\" \"node build.mts --watch\"",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "lint": "oxlint --type-aware --deny-warnings src-bookmarklet e2e",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "npm run build && playwright test",
-    "test:all": "npm run test && npm run test:e2e"
+    "test:e2e": "playwright test",
+    "test:all": "npm run build && npm run test && npm run test:e2e",
+    "playwright:version": "node -p \"require('./package-lock.json').packages['node_modules/@playwright/test'].version\""
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
