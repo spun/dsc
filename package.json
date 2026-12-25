@@ -12,7 +12,7 @@
     "dev": "concurrently \"tsc --noEmit --watch --preserveWatchOutput\" \"node build.mts --watch\"",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "lint": "oxlint --type-aware --deny-warnings src-bookmarklet e2e",
+    "lint": "oxlint --type-aware --deny-warnings .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
