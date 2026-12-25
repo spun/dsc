@@ -69,7 +69,9 @@ if (dev) {
   await bundled.watch();
   await split.watch();
   // Copy the site again when anything in src-web/ changes
-  watch("src-web", { recursive: true }, () => copyWeb().catch(console.error));
+  watch("src-web", { recursive: true }, () => {
+    copyWeb().catch(console.error);
+  });
   // Serve public/ at http://localhost:<port>
   const { port } = await bundled.serve({
     servedir: "public",
