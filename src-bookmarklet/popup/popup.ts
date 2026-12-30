@@ -1,4 +1,4 @@
-import _ from "./popup.css";
+import "./popup.css";
 
 interface PopupItem {
   headlineText: string;

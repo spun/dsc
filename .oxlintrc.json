@@ -3,11 +3,14 @@
   "plugins": ["typescript", "unicorn", "oxc", "import", "vitest"],
   "categories": {
     "correctness": "error",
-    "suspicious": "error"
+    "suspicious": "warn"
   },
   "rules": {
-    "eslint/eqeqeq": "error",
+    "eqeqeq": "error",
     "import/no-cycle": "error",
+    // allow unassigned imports for any module ending with .css
+    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }],
+    "typescript/consistent-type-imports": "error",
     "typescript/no-deprecated": "error",
     "typescript/no-explicit-any": "error",
     "typescript/no-misused-promises": "error",
@@ -17,17 +20,6 @@
     "typescript/prefer-nullish-coalescing": "error",
     "typescript/return-await": "error",
     "vitest/no-focused-tests": "error"
-    // Maybe
-    // "require-await": "error",
-    // "require-unicode-regexp": "error",
-    // "typescript/no-unsafe-assignment": "error",
-    // "typescript/no-unsafe-member-access": "error",
-    // "typescript/strict-boolean-expressions": "error",
-    // "unicorn/no-lonely-if": "error",
-    // "unicorn/prefer-dom-node-append": "error",
-    // "unicorn/prefer-dom-node-remove": "error",
-    // "unicorn/prefer-string-replace-all": "error",
-    // "unicorn/prefer-type-error": "error",
   },
   "env": {
     "builtin": true
